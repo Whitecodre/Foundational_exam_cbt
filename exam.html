@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam — Foundational Training</title>
+
+    <!-- Preload Karla -->
+    <link rel="preload" href="/assets/fonts/Karla-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Bold.ttf" as="font" type="font/ttf" crossorigin />
+
+    <style>
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      .font-karla {
+        font-family: 'karla', sans-serif;
+      }
+
+      /* Custom scrollbar for sidebar */
+      .sidebar-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .sidebar-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="font-karla font-medium text-gray-700 antialiased bg-gray-100 h-screen overflow-hidden">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="w-full h-14 bg-[#01104D] shadow-md flex items-center justify-between px-4 sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <img src="/assets/img/ws-unilorin_logo.PNG" alt="Church Logo" class="w-37 object-cover/">
+        <!-- <span class="text-white text-sm md:text-base font-bold tracking-wide truncate max-w-37.5 sm:max-w-none">
+          Word Sanctuary Unilorin
+        </span> -->
+      </div>
+
+      <div class="flex items-center gap-2 md:gap-3">
+        <div id="timerDisplay" class="flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 text-white text-xs md:text-sm font-mono">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerMinutes">30</span>:<span id="timerSeconds">00</span>
+        </div>
+        <button id="submitExamBtn"
+          class="bg-red-500 hover:bg-red-600 active:bg-red-700 text-white text-xs font-semibold uppercase tracking-wider px-3 md:px-4 py-1.5 rounded-md transition-colors shadow">
+          Submit
+        </button>
+        <button id="sidebarToggle"
+          class="md:hidden text-white p-1 rounded hover:bg-white/10 transition">
+          <svg class="w-5 h-5 transform transition-transform duration-300" id="sidebarToggleIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN LAYOUT ==================== -->
+    <div class="flex h-[calc(100vh-3.5rem)]">
+      <aside id="desktopSidebar"
+        class="hidden lg:flex flex-col w-64 bg-white border-r border-gray-200 shrink-0 sidebar-scroll overflow-y-auto relative transition-all duration-300">
+        <button id="desktopSidebarCollapse" class="absolute top-2 right-2 text-gray-400 hover:text-gray-600 p-1 rounded hidden lg:block">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+        <div class="p-3 border-b border-gray-100 bg-gray-50">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#01104D]">Question Navigator</p>
+          <p class="text-[10px] text-gray-500 mt-0.5">
+            <span id="answeredCount">0</span> answered · 
+            <span id="flaggedCount">0</span> flagged · 
+            <span id="remainingCount">25</span> remaining
+          </p>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-5 gap-1.5 p-3"></div>
+      </aside>
+
+      <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-20 hidden md:hidden"></div>
+      <aside id="mobileSidebar"
+        class="fixed top-14 left-0 bottom-0 w-[85%] max-w-xs bg-white border-r border-gray-200 flex flex-col z-20 transform -translate-x-full transition-transform duration-300 md:hidden sidebar-scroll overflow-y-auto">
+        <div class="p-3 border-b border-gray-100 bg-gray-50">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#01104D]">Question Navigator</p>
+          <p class="text-[10px] text-gray-500 mt-0.5">
+            <span id="answeredCountMobile">0</span> answered · 
+            <span id="flaggedCountMobile">0</span> flagged · 
+            <span id="remainingCountMobile">25</span> remaining
+          </p>
+        </div>
+        <div id="mobileQuestionGrid" class="grid grid-cols-5 gap-1.5 p-3"></div>
+      </aside>
+
+      <main class="flex-1 flex flex-col overflow-y-auto bg-gray-50">
+        <div class="px-4 md:px-8 pt-3">
+          <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+            <span>Question <span id="currentQ">1</span> of <span id="totalQ">25</span></span>
+            <span id="progressPercent">4%</span>
+          </div>
+          <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#01104D] rounded-full transition-all duration-300" style="width: 4%;"></div>
+          </div>
+        </div>
+
+        <div class="flex-1 px-4 md:px-8 py-4">
+          <div class="bg-white shadow-md rounded-xl p-4 md:p-6 lg:p-7 max-w-3xl mx-auto">
+            <div class="flex items-center gap-2 mb-3">
+              <span id="questionTypeBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-[#01104D] border border-indigo-200">
+                Multiple Choice
+              </span>
+              <span id="questionPoints" class="text-[10px] text-gray-400">1 point</span>
+            </div>
+            <h2 id="questionText" class="text-base md:text-lg font-semibold text-gray-800 leading-relaxed mb-6">
+              Loading question...
+            </h2>
+            <div id="optionsContainer" class="space-y-2.5"></div>
+            <div class="mt-5 pt-4 border-t border-gray-100">
+              <button id="flagBtn" class="flex items-center gap-1.5 text-xs text-gray-500 hover:text-amber-600 transition-colors">
+                <svg id="flagIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flagLabel">Flag for review</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 md:px-8 pb-4 max-w-3xl mx-auto w-full">
+          <div class="flex items-center justify-between gap-3">
+            <button id="prevBtn"
+              class="flex items-center gap-1 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              Previous
+            </button>
+            <span class="text-xs text-gray-400 hidden sm:block">
+              Use arrows or click question numbers to navigate
+            </span>
+            <button id="nextBtn"
+              class="flex items-center gap-1 px-3 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#01104D] hover:bg-[#3A009A] active:bg-[#020a3b] rounded-lg transition-colors shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+    <div id="submitModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+      <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-sm mx-4">
+        <h3 class="text-lg font-bold text-gray-800 mb-2">Submit Exam?</h3>
+        <p class="text-sm text-gray-600 mb-1">
+          You have answered <strong id="modalAnswered">0</strong> of <strong id="modalTotal">25</strong> questions.
+        </p>
+        <p id="modalUnansweredWarning" class="text-xs text-red-500 mb-4 hidden">
+          Warning: <span id="modalUnansweredCount">0</span> question(s) are still unanswered!
+        </p>
+        <div class="flex gap-3 justify-end">
+          <button id="cancelSubmitBtn"
+            class="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+            Cancel
+          </button>
+          <button id="confirmSubmitBtn"
+            class="px-4 py-2 text-sm font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition">
+            Yes, Submit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single external script -->
+    <script type="module" src="/src/exam.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

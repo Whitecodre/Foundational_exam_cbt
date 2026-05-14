@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Instructions — Foundational Training</title>
+
+    <link rel="preload" href="/assets/fonts/Karla-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Bold.ttf" as="font" type="font/ttf" crossorigin />
+
+    <style>
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      .font-karla {
+        font-family: 'karla', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="font-karla font-medium text-gray-700 antialiased bg-gray-50">
+
+    <main class="min-h-screen flex justify-center items-center px-4 py-10">
+      <div class="bg-white shadow-lg rounded-xl p-6 sm:p-8 w-full max-w-lg">
+
+        <!-- Page title -->
+        <h3 class="text-center text-lg sm:text-xl font-bold uppercase mb-2 tracking-wide text-[#01104D]">
+          Exam Instructions
+        </h3>
+        <p class="text-center text-xs text-gray-500 mb-4">Please read carefully before you begin</p>
+
+        <!-- Key details -->
+        <div class="bg-gray-50 rounded-lg p-4 mb-4 text-sm space-y-1">
+          <div class="flex justify-between">
+            <span class="text-gray-600">Duration:</span>
+            <span class="font-semibold text-[#01104D]">30 Minutes</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Questions:</span>
+            <span class="font-semibold text-[#01104D]">25 Questions</span>
+          </div>
+        </div>
+
+        <!-- Warning -->
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 text-xs text-amber-800 flex items-start gap-2">
+          <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01M12 4a8 8 0 100 16 8 8 0 000-16z"/>
+          </svg>
+          <span>
+            <strong>Important:</strong> This exam can only be taken <strong>once</strong>. If you close your browser, lose connection, or leave this page, your attempt will be forfeited and you will not be able to retake it. Ensure you have a stable internet connection and a quiet environment before you begin.
+          </span>
+        </div>
+
+        <!-- Rules -->
+        <ul class="text-xs text-gray-600 space-y-2 mb-6">
+          <li class="flex items-start gap-2">
+            <span class="text-[#01104D] font-bold mt-0.5">•</span>
+            <span>Do not refresh the page or navigate away during the exam.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#01104D] font-bold mt-0.5">•</span>
+            <span>You must complete the exam in one sitting — no pausing.</span>
+          </li>
+        </ul>
+
+        <!-- Start button -->
+        <a href="exam.html"
+           class="block w-full bg-[#01104D] hover:bg-[#3A009A] active:bg-[#020a3b] text-white text-sm font-semibold uppercase tracking-wider py-2.5 rounded-lg shadow-md text-center transition-colors">
+          Start Exam Now
+        </a>
+
+        <p class="text-center text-xs text-gray-500 mt-4">
+          Changed your mind?
+          <a href="register.html" class="text-[#3A009A] hover:underline font-medium">Go back</a>
+        </p>
+
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

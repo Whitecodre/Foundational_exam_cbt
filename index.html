@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — Foundational Training Exam</title>
+
+    <link rel="preload" href="/assets/fonts/Karla-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Karla-Bold.ttf" as="font" type="font/ttf" crossorigin />
+
+    <style>
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'karla';
+        src: url('/assets/fonts/Karla-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      .font-karla {
+        font-family: 'karla', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="font-karla font-medium text-gray-700 antialiased bg-gray-50">
+
+    <!-- Main Form -->
+    <section class="min-h-screen flex justify-center items-center px-4 py-10">
+      <div class="bg-white shadow-lg rounded-xl p-6 sm:p-8 w-full max-w-sm sm:max-w-md">
+
+        <!-- Heading -->
+        <h3 class="text-center text-lg sm:text-xl font-bold uppercase mb-2 tracking-wide text-[#01104D]">
+          Foundation Training Exam
+        </h3>
+
+        <!-- Info banner -->
+        <div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-lg p-3 mb-4 flex items-start gap-2">
+          <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01M12 4a8 8 0 100 16 8 8 0 000-16z"/>
+          </svg>
+          <span>
+            <strong>Please provide accurate information.</strong> Your details will be recorded for your exam result. Double‑check everything before you proceed.
+          </span>
+        </div>
+
+        <form action="exam-instructions.html" method="GET" class="space-y-3">
+          <!-- Fullname -->
+          <div>
+            <label for="name" class="block text-xs font-medium text-gray-600 mb-1">
+              Fullname
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="fullname"
+              required
+              class="w-full rounded-lg border-gray-300 shadow-sm text-sm px-3 py-2 focus:ring-2 focus:ring-amber-200 focus:border-[#01104D] transition"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-xs font-medium text-gray-600 mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full rounded-lg border-gray-300 shadow-sm text-sm px-3 py-2 focus:ring-2 focus:ring-amber-200 focus:border-[#01104D] transition"
+            />
+          </div>
+
+          <!-- Department -->
+          <div>
+            <label for="department" class="block text-xs font-medium text-gray-600 mb-1">
+              Department
+            </label>
+            <select
+              id="department"
+              name="department"
+              required
+              class="w-full rounded-lg border-gray-300 shadow-sm text-sm px-3 py-2 focus:ring-2 focus:ring-amber-200 focus:border-[#01104D] transition bg-white"
+            >
+              <option value="">--Select your department--</option>
+              <option value="Power & Sound">Power & Sound</option>
+              <option value="Choir">Choir</option>
+              <option value="Decoration">Decoration</option>
+              <option value="Media">Media</option>
+            </select>
+          </div>
+
+          <!-- Acknowledgement checkbox -->
+          <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer">
+            <input type="checkbox" id="confirm" name="confirm" required
+              class="mt-0.5 rounded border-gray-300 text-[#01104D] focus:ring-amber-200" />
+            <span>
+              I have <strong>reviewed the information</strong> I entered above and confirm it is correct.
+            </span>
+          </label>
+
+          <!-- Submit button -->
+          <button
+            type="submit"
+            class="w-full bg-[#01104D] hover:bg-[#3A009A] active:bg-[#020a3b] text-white text-xs font-semibold uppercase tracking-wider py-2.5 rounded-lg shadow-md transition-colors"
+          >
+            Proceed
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
